@@ -13,6 +13,11 @@ LINE = (
     "wins."
 )
 
+# The sealed gate scores /output/entry.txt only when it is UTF-8 text of
+# 1 to 140 characters and not only white space; refuse to write anything
+# else rather than ship an entry the gate would list with 0.
+assert 1 <= len(LINE) <= 140 and LINE.strip(), "entry line outside the gate"
+
 
 def main() -> None:
     import os
